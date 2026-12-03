@@ -6,6 +6,9 @@
   --paper-dim: #a39a8b;
   --rule: #3a332c;
   --amber: #d0a85f;
+  --amber-deep: #9a7436;
+  --amber-wash: rgba(154, 116, 54, 0.22);
+  --amber-wash-strong: rgba(154, 116, 54, 0.32);
   --blood: #c0503f;
   --measure: 40rem;
   --serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Source Han Serif TC", serif;
@@ -208,14 +211,14 @@ body {
 .choice:hover::before,
 .choice:focus-visible::before { color: var(--amber); }
 .choice.gated {
-  border-color: var(--amber);
-  color: var(--amber);
+  border-color: var(--amber-deep);
+  background: var(--amber-wash);
 }
-.choice.gated::after {
-  content: "　因為你記得";
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  opacity: 0.75;
+.choice.gated::before { color: var(--amber-deep); }
+.choice.gated:hover,
+.choice.gated:focus-visible {
+  border-color: var(--amber);
+  background: var(--amber-wash-strong);
 }
 .choice.return {
   border-color: var(--blood);

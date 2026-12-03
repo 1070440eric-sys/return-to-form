@@ -394,12 +394,7 @@
     name.className = 'ach-name';
     name.textContent = info.name;
     li.appendChild(name);
-    if (info.text) {
-      var text = document.createElement('span');
-      text.className = 'ach-text';
-      text.textContent = info.text;
-      li.appendChild(text);
-    }
+    // 只顯示成就名稱。內容（clues 裡的 text）不顯示，玩家要自己記得劇情裡發生過什麼
     return li;
   }
 
