@@ -49,7 +49,8 @@
       clues: [],      // 解鎖的成就（玩家記得的事），死了也留著
       loop: 1,
       history: [],    // 走過的每一步（場景和當時的狀態），返回時一步一步往回退
-      seen: []        // 看完過的場景，再進來時文字直接顯示
+      seen: [],       // 看完過的場景，再進來時文字直接顯示
+      canBack: false  // 死過一次之後，才能用「返回上一步」
     };
   }
 
@@ -69,6 +70,7 @@
       base.clues = list(saved.clues);
       base.seen = list(saved.seen);
       base.loop = typeof saved.loop === 'number' ? saved.loop : 1;
+      base.canBack = saved.canBack === true || base.loop > 1; // 舊版存檔：死過就算解鎖
       var steps = list(saved.history);
       if (!steps.length && saved.checkpoint) steps = [saved.checkpoint]; // 舊版存檔
       base.history = steps
@@ -170,13 +172,15 @@
 
   // 下方的「返回上一步」。在死亡或世界結束的畫面按，也算多一輪。
   function goBack() {
-    if (!game.history.length) return;
+    if (!game.canBack || !game.history.length) return;
     var scene = STORY.scenes[game.scene];
     stepBack(!!(scene.death || scene.worldEnd));
   }
 
   // 世界結束或路線未完成：回到開場，狀態清空，成就保留。
   function startOver() {
+    var from = STORY.scenes[game.scene];
+    if (from.death || from.worldEnd) game.canBack = true; // 第一次死掉回來，解鎖「返回上一步」
     game.loop += 1;
     game.scene = STORY.start;
     game.states = [];
@@ -336,7 +340,7 @@
 
     el.loop.textContent = game.loop > 1 ? '第 ' + game.loop + ' 輪' : '';
     el.notesCount.textContent = game.clues.length ? String(game.clues.length) : '';
-    el.back.hidden = false;
+    el.back.hidden = !game.canBack;
     el.back.disabled = game.history.length === 0;
     disarmReset();
     window.scrollTo(0, 0);
