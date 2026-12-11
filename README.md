@@ -71,4 +71,5 @@ css/style.css    外觀
 js/story.js      劇情（主要改這個）
 js/engine.js     引擎
 tools/check.js   劇情檢查工具
+範文.md          作者寫的段落，對照語氣用
 ```
